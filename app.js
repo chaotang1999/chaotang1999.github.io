@@ -5,10 +5,6 @@
   if (!data) return;
 
   const ICONS = {
-    subsidence: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 9-9"/><path d="M3 21h18"/><path d="M17 7h4v4"/></svg>`,
-    pinn: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.2 7.4l2.8 3.2M7.2 16.6l2.8-3.2M14.2 10.6l2.8-3.2M14.2 13.4l2.8 3.2"/></svg>`,
-    remoteSensing: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg>`,
-    engineeringAi: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
     github: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`,
     mail: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>`,
     scholar: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
@@ -23,14 +19,28 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* 1. Render Profile Sidebar */
+  function copyText(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(() => {});
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      onDone();
+    }
+  }
+
+  /* 1. Render Masthead Hero */
   function renderProfile() {
     const p = data.profile;
+    document.getElementById("heroKicker").textContent = p.university;
     document.getElementById("profileName").textContent = p.name;
     document.getElementById("profileNativeName").textContent = p.nativeName;
     document.getElementById("profileRole").textContent = p.role;
     document.getElementById("profileDepartment").textContent = p.affiliation;
-    document.getElementById("profileUniversity").textContent = p.university;
     document.getElementById("profileLocation").textContent = p.location;
 
     const avatarImg = document.getElementById("profileAvatar");
@@ -48,72 +58,96 @@
           `<a class="advisor-link" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.name)} (${escapeHtml(a.nativeName)})</a>`
       )
       .join(" &amp; ");
-    advisorsEl.innerHTML = `<span class="advisor-label">Supervisors</span><div class="advisor-links">${advisorHtml}</div>`;
+    advisorsEl.innerHTML = `Supervised by ${advisorHtml}`;
 
-    // Social / Academic Links
+    // Contact & Academic Links
     const linksEl = document.getElementById("profileLinks");
-    const linkDefs = [
-      { key: "github", label: "GitHub", icon: ICONS.github, href: p.links.github },
-      {
-        key: "email",
-        label: "Email",
-        icon: ICONS.mail,
-        href: p.links.email ? `mailto:${p.links.email}` : ""
-      },
-      { key: "googleScholar", label: "Google Scholar", icon: ICONS.scholar, href: p.links.googleScholar },
-      { key: "orcid", label: "ORCID", icon: ICONS.link, href: p.links.orcid },
-      { key: "researchGate", label: "ResearchGate", icon: ICONS.link, href: p.links.researchGate },
-      { key: "cv", label: "CV (PDF)", icon: ICONS.link, href: p.links.cv }
-    ];
+    const parts = [];
+    if (p.links.email) {
+      parts.push(
+        `<a class="contact-pill" href="mailto:${escapeHtml(p.links.email)}">${ICONS.mail}<span>${escapeHtml(p.links.email)}</span></a>`
+      );
+      parts.push(
+        `<button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="${escapeHtml(p.links.email)}">Copy Email</button>`
+      );
+    }
+    if (p.links.github) {
+      parts.push(
+        `<a class="contact-pill" href="${escapeHtml(p.links.github)}" target="_blank" rel="noopener noreferrer">${ICONS.github}<span>GitHub</span></a>`
+      );
+    }
+    if (p.links.googleScholar) {
+      parts.push(
+        `<a class="contact-pill" href="${escapeHtml(p.links.googleScholar)}" target="_blank" rel="noopener noreferrer">${ICONS.scholar}<span>Google Scholar</span></a>`
+      );
+    }
+    if (p.links.orcid) {
+      parts.push(
+        `<a class="contact-pill" href="${escapeHtml(p.links.orcid)}" target="_blank" rel="noopener noreferrer">${ICONS.link}<span>ORCID</span></a>`
+      );
+    }
+    if (p.links.researchGate) {
+      parts.push(
+        `<a class="contact-pill" href="${escapeHtml(p.links.researchGate)}" target="_blank" rel="noopener noreferrer">${ICONS.link}<span>ResearchGate</span></a>`
+      );
+    }
+    if (p.links.cv) {
+      parts.push(
+        `<a class="contact-pill" href="${escapeHtml(p.links.cv)}" target="_blank" rel="noopener noreferrer">${ICONS.link}<span>CV (PDF)</span></a>`
+      );
+    }
+    linksEl.innerHTML = parts.join("");
 
-    linksEl.innerHTML = linkDefs
-      .filter((item) => item.href)
-      .map(
-        (item) =>
-          `<a class="social-pill" href="${escapeHtml(item.href)}" ${
-            item.key === "email" ? "" : 'target="_blank" rel="noopener noreferrer"'
-          }>${item.icon}<span>${escapeHtml(item.label)}</span></a>`
-      )
-      .join("");
-
-    // Stats
-    const statsEl = document.getElementById("profileStats");
-    statsEl.innerHTML = p.stats
-      .map(
-        (s) =>
-          `<div class="stat-item"><span class="stat-value">${escapeHtml(s.value)}</span><span class="stat-label">${escapeHtml(s.label)}</span></div>`
-      )
-      .join("");
+    const copyBtn = document.getElementById("copyEmailBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        copyText(copyBtn.dataset.email, () => {
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => {
+            copyBtn.textContent = "Copy Email";
+          }, 1600);
+        });
+      });
+    }
 
     // Bio
-    const bioEl = document.getElementById("bioContainer");
-    bioEl.innerHTML = p.bio.map((para) => `<p>${escapeHtml(para)}</p>`).join("");
+    document.getElementById("bioContainer").innerHTML = p.bio
+      .map((para) => `<p>${escapeHtml(para)}</p>`)
+      .join("");
 
-    // Highlight chips under Bio
-    const stripEl = document.getElementById("fellowshipStrip");
-    stripEl.innerHTML = data.serviceAndFellowships
+    // Metrics Bar
+    document.getElementById("profileStats").innerHTML = p.stats
       .map(
-        (item) =>
-          `<span class="highlight-chip">★ ${escapeHtml(item.title)} (${escapeHtml(item.period)})</span>`
+        (s) =>
+          `<div class="metric-cell"><span class="metric-val">${escapeHtml(s.value)}</span><span class="metric-lbl">${escapeHtml(s.label)}</span></div>`
       )
       .join("");
+
+    // Key Appointments Strip
+    const chips = data.serviceAndFellowships.map(
+      (item) => `<span class="highlight-chip">★ ${escapeHtml(item.title)} (${escapeHtml(item.period)})</span>`
+    );
+    chips.push(
+      `<span class="highlight-chip">★ Reviewer: JRMGE · Fuel · JFR · ECM:X</span>`
+    );
+    document.getElementById("fellowshipStrip").innerHTML = chips.join("");
   }
 
-  /* 2. Render Research Interests */
+  /* 2. Render Research Interests with Custom Scientific Illustrations */
   function renderResearch() {
-    const grid = document.getElementById("researchGrid");
-    grid.innerHTML = data.researchInterests
+    document.getElementById("researchGrid").innerHTML = data.researchInterests
       .map(
         (item) => `
       <article class="research-card">
-        <div class="research-card-top">
-          <div class="research-icon" aria-hidden="true">${ICONS[item.icon] || ICONS.engineeringAi}</div>
-          <div>
-            <h3 class="research-title">${escapeHtml(item.title)}</h3>
-            <span class="research-subtitle">${escapeHtml(item.subtitle)}</span>
-          </div>
+        <div class="research-figure">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+          <span class="research-num">${escapeHtml(item.num)}</span>
         </div>
-        <p class="research-desc">${escapeHtml(item.description)}</p>
+        <div class="research-body">
+          <h3 class="research-title">${escapeHtml(item.title)}</h3>
+          <span class="research-subtitle">${escapeHtml(item.subtitle)}</span>
+          <p class="research-desc">${escapeHtml(item.description)}</p>
+        </div>
       </article>`
       )
       .join("");
@@ -121,8 +155,7 @@
 
   /* 3. Render News */
   function renderNews() {
-    const list = document.getElementById("newsList");
-    list.innerHTML = data.news
+    document.getElementById("newsList").innerHTML = data.news
       .map(
         (item) => `
       <li class="news-item">
@@ -196,30 +229,30 @@
         const linkLabel = pub.doi ? `DOI: ${pub.doi}` : "Google Scholar";
 
         return `
-        <li class="pub-card" data-pub-id="${escapeHtml(pub.id)}">
-          <div class="pub-meta-top">
+        <li class="pub-item" data-pub-id="${escapeHtml(pub.id)}">
+          <div class="pub-year-col">${escapeHtml(pub.year)}</div>
+          <div class="pub-main">
             <div class="pub-badges">${badgesHtml}</div>
-            <span class="pub-year">${escapeHtml(pub.year)}</span>
-          </div>
-          <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
-          ${pub.nativeTitle ? `<p class="pub-native-title">${escapeHtml(pub.nativeTitle)}</p>` : ""}
-          <p class="pub-authors">${formatAuthors(pub.authors)}</p>
-          <p class="pub-venue"><em>${escapeHtml(pub.venue)}</em> &middot; ${escapeHtml(pub.details)}</p>
-          ${pub.summary ? `<p class="pub-summary">${escapeHtml(pub.summary)}</p>` : ""}
-          <div class="pub-actions">
-            <a class="pub-btn" href="${escapeHtml(doiHref)}" target="_blank" rel="noopener noreferrer">
-              ${ICONS.link}<span>${escapeHtml(linkLabel)}</span>
-            </a>
-            <button type="button" class="pub-btn bibtex-toggle" data-target="bib-${escapeHtml(pub.id)}">
-              BibTeX
-            </button>
-          </div>
-          <div class="bibtex-drawer" id="bib-${escapeHtml(pub.id)}">
-            <div class="bibtex-head">
-              <span>BibTeX Citation</span>
-              <button type="button" class="pub-btn bibtex-copy" data-bib-id="${escapeHtml(pub.id)}">Copy</button>
+            <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
+            ${pub.nativeTitle ? `<p class="pub-native-title">${escapeHtml(pub.nativeTitle)}</p>` : ""}
+            <p class="pub-authors">${formatAuthors(pub.authors)}</p>
+            <p class="pub-venue"><em>${escapeHtml(pub.venue)}</em> &middot; ${escapeHtml(pub.details)}</p>
+            ${pub.summary ? `<p class="pub-summary">${escapeHtml(pub.summary)}</p>` : ""}
+            <div class="pub-actions">
+              <a class="pub-btn" href="${escapeHtml(doiHref)}" target="_blank" rel="noopener noreferrer">
+                ${ICONS.link}<span>${escapeHtml(linkLabel)}</span>
+              </a>
+              <button type="button" class="pub-btn bibtex-toggle" data-target="bib-${escapeHtml(pub.id)}">
+                BibTeX
+              </button>
             </div>
-            <pre class="bibtex-pre">${escapeHtml(pub.bibtex)}</pre>
+            <div class="bibtex-drawer" id="bib-${escapeHtml(pub.id)}">
+              <div class="bibtex-head">
+                <span>BibTeX Citation</span>
+                <button type="button" class="pub-btn bibtex-copy" data-bib-id="${escapeHtml(pub.id)}">Copy</button>
+              </div>
+              <pre class="bibtex-pre">${escapeHtml(pub.bibtex)}</pre>
+            </div>
           </div>
         </li>`;
       })
@@ -237,14 +270,12 @@
       renderPublications();
     });
 
-    const searchInput = document.getElementById("pubSearch");
-    searchInput.addEventListener("input", (e) => {
+    document.getElementById("pubSearch").addEventListener("input", (e) => {
       currentQuery = e.target.value;
       renderPublications();
     });
 
-    const pubList = document.getElementById("pubList");
-    pubList.addEventListener("click", (e) => {
+    document.getElementById("pubList").addEventListener("click", (e) => {
       const toggleBtn = e.target.closest(".bibtex-toggle");
       if (toggleBtn) {
         const drawer = document.getElementById(toggleBtn.dataset.target);
@@ -256,34 +287,22 @@
       if (copyBtn) {
         const pub = data.publications.find((p) => p.id === copyBtn.dataset.bibId);
         if (!pub) return;
-        const onCopied = () => {
+        copyText(pub.bibtex, () => {
           copyBtn.textContent = "Copied!";
           setTimeout(() => {
             copyBtn.textContent = "Copy";
           }, 1600);
-        };
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(pub.bibtex).then(onCopied).catch(() => {});
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = pub.bibtex;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          onCopied();
-        }
+        });
       }
     });
   }
 
-  /* 5. Render Patents, Honors & Education */
-  function renderPatentsHonorsEducation() {
+  /* 5. Render Patent, Peer Review, Service, Awards & Education */
+  function renderServiceHonorsEducation() {
     document.getElementById("patentList").innerHTML = data.patents
       .map(
         (pt) => `
-      <div class="patent-card">
+      <div class="patent-row">
         <div>
           <h4 class="patent-title">${escapeHtml(pt.title)}</h4>
           <p class="patent-native">${escapeHtml(pt.nativeTitle)}</p>
@@ -293,13 +312,23 @@
       )
       .join("");
 
+    document.getElementById("reviewerList").innerHTML = data.reviewerJournals
+      .map(
+        (j) => `
+      <div class="reviewer-item">
+        <span class="reviewer-journal">${escapeHtml(j.name)}</span>
+        <span class="reviewer-note">${escapeHtml(j.note)}</span>
+      </div>`
+      )
+      .join("");
+
     document.getElementById("serviceList").innerHTML = data.serviceAndFellowships
       .map(
         (item) => `
-      <li class="honor-item">
-        <span class="honor-year">${escapeHtml(item.period)}</span>
-        <h4 class="honor-title">${escapeHtml(item.title)}</h4>
-        <p class="honor-detail">${escapeHtml(item.nativeTitle)} &middot; ${escapeHtml(item.org)}</p>
+      <li class="clean-list-item">
+        <span class="item-year">${escapeHtml(item.period)}</span>
+        <h4 class="item-title">${escapeHtml(item.title)}</h4>
+        <p class="item-detail">${escapeHtml(item.nativeTitle)} &middot; ${escapeHtml(item.org)}</p>
       </li>`
       )
       .join("");
@@ -307,10 +336,10 @@
     document.getElementById("awardsList").innerHTML = data.awards
       .map(
         (item) => `
-      <li class="honor-item">
-        <span class="honor-year">${escapeHtml(item.year)}</span>
-        <h4 class="honor-title">${escapeHtml(item.title)}</h4>
-        <p class="honor-detail">${escapeHtml(item.detail)}</p>
+      <li class="clean-list-item">
+        <span class="item-year">${escapeHtml(item.year)}</span>
+        <h4 class="item-title">${escapeHtml(item.title)}</h4>
+        <p class="item-detail">${escapeHtml(item.detail)}</p>
       </li>`
       )
       .join("");
@@ -318,14 +347,14 @@
     document.getElementById("educationList").innerHTML = data.education
       .map(
         (ed) => `
-      <article class="edu-item">
-        <div class="edu-top">
+      <article class="edu-row">
+        <div class="edu-period">${escapeHtml(ed.period)}</div>
+        <div>
           <h3 class="edu-degree">${escapeHtml(ed.degree)}</h3>
-          <span class="edu-period">${escapeHtml(ed.period)}</span>
+          <p class="edu-school">${escapeHtml(ed.school)}</p>
+          <p class="edu-dept">${escapeHtml(ed.department)}</p>
+          <p class="edu-detail">${escapeHtml(ed.detail)}</p>
         </div>
-        <p class="edu-school">${escapeHtml(ed.school)}</p>
-        <p class="edu-dept">${escapeHtml(ed.department)}</p>
-        <p class="edu-detail">${escapeHtml(ed.detail)}</p>
       </article>`
       )
       .join("");
@@ -333,8 +362,7 @@
 
   /* 6. Theme, Print, Scroll-Spy & Reveal */
   function setupUiControls() {
-    const themeToggle = document.getElementById("themeToggle");
-    themeToggle.addEventListener("click", () => {
+    document.getElementById("themeToggle").addEventListener("click", () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       const next = isDark ? "light" : "dark";
       if (next === "dark") {
@@ -353,7 +381,6 @@
 
     document.getElementById("footerYear").textContent = String(new Date().getFullYear());
 
-    // Scroll reveal
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
       const revealObserver = new IntersectionObserver(
@@ -365,14 +392,13 @@
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.06 }
       );
       reveals.forEach((el) => revealObserver.observe(el));
     } else {
       reveals.forEach((el) => el.classList.add("visible"));
     }
 
-    // Active nav scroll spy
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = document.querySelectorAll(".site-nav .nav-link");
     if ("IntersectionObserver" in window) {
@@ -398,6 +424,6 @@
   renderNews();
   renderPublications();
   setupPublicationEvents();
-  renderPatentsHonorsEducation();
+  renderServiceHonorsEducation();
   setupUiControls();
 })();

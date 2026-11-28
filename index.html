@@ -17,12 +17,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
   <script>
-    // Apply saved theme immediately to avoid flash of unstyled theme
     (function () {
       try {
         var saved = localStorage.getItem("theme");
@@ -47,20 +46,20 @@
         <a href="#research" class="nav-link">Research</a>
         <a href="#news" class="nav-link">News</a>
         <a href="#publications" class="nav-link">Publications</a>
-        <a href="#honors" class="nav-link">Honors</a>
+        <a href="#service" class="nav-link">Service &amp; Honors</a>
         <a href="#education" class="nav-link">Education</a>
       </nav>
 
       <div class="header-actions">
         <button id="printBtn" class="icon-btn" type="button" title="Print / Save as PDF" aria-label="Print or Save as PDF">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
         </button>
         <button id="themeToggle" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -71,7 +70,7 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -79,166 +78,147 @@
     </div>
   </header>
 
-  <div id="top" class="page-shell">
-    <!-- Left Academic Sidebar -->
-    <aside class="sidebar" aria-label="Profile Information">
-      <div class="profile-card">
-        <div class="avatar-wrap" id="avatarWrap">
-          <img
-            id="profileAvatar"
-            class="avatar-img"
-            src="https://github.com/chaotang1999.png"
-            alt="Chao Tang portrait"
-            loading="eager"
-          />
-          <div class="avatar-fallback" aria-hidden="true">CT</div>
-        </div>
-
-        <div class="profile-identity">
-          <h1 class="profile-name">
+  <main id="top" class="editorial-shell">
+    <!-- Academic Masthead Hero -->
+    <section id="about" class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-info">
+          <p class="hero-kicker" id="heroKicker">China University of Mining and Technology &middot; CUMT</p>
+          <h1 class="hero-name">
             <span id="profileName">Chao Tang</span>
-            <span class="native-name" id="profileNativeName">唐超</span>
+            <span class="hero-native" id="profileNativeName">唐超</span>
           </h1>
-          <p class="profile-role" id="profileRole">Ph.D. Candidate</p>
-          <p class="profile-affiliation" id="profileDepartment">
-            School of Environment and Spatial Informatics
+          <p class="hero-role">
+            <span id="profileRole">Ph.D. Candidate</span> &middot;
+            <span id="profileDepartment">School of Environment and Spatial Informatics</span>
           </p>
-          <p class="profile-university" id="profileUniversity">
-            China University of Mining and Technology (CUMT)
-          </p>
+          <p class="hero-advisors" id="advisorsContainer"></p>
+
+          <div class="hero-links" id="profileLinks"></div>
+
+          <div class="hero-bio" id="bioContainer"></div>
         </div>
 
-        <div class="profile-meta">
-          <div class="meta-row">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span id="profileLocation">Xuzhou, Jiangsu, China</span>
+        <div class="hero-portrait-col">
+          <div class="portrait-frame" id="avatarWrap">
+            <img
+              id="profileAvatar"
+              class="portrait-img"
+              src="avatar.jpg"
+              alt="Chao Tang portrait"
+              loading="eager"
+            />
+            <div class="portrait-fallback" aria-hidden="true">CT</div>
           </div>
-          <div class="meta-row meta-advisors">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <div id="advisorsContainer"></div>
-          </div>
+          <p class="portrait-caption" id="profileLocation">Xuzhou, Jiangsu, China</p>
         </div>
-
-        <div class="profile-links" id="profileLinks"></div>
-
-        <div class="profile-stats" id="profileStats"></div>
       </div>
-    </aside>
 
-    <!-- Right Main Academic Content -->
-    <main class="main-content">
-      <!-- About Section -->
-      <section id="about" class="section reveal">
-        <div class="section-head">
-          <span class="section-eyebrow">01 / Biography</span>
-          <h2 class="section-title">About Me</h2>
+      <!-- Clean Horizontal Metrics Bar -->
+      <div class="metrics-bar" id="profileStats"></div>
+
+      <!-- Key Appointments Strip -->
+      <div class="appointments-strip" id="fellowshipStrip"></div>
+    </section>
+
+    <!-- Research Interests with Custom Editorial Scientific Illustrations -->
+    <section id="research" class="section reveal">
+      <div class="section-head">
+        <span class="section-eyebrow">01 &mdash; Research</span>
+        <h2 class="section-title">Research Interests</h2>
+      </div>
+      <div class="research-grid" id="researchGrid"></div>
+    </section>
+
+    <!-- News & Highlights -->
+    <section id="news" class="section reveal">
+      <div class="section-head">
+        <span class="section-eyebrow">02 &mdash; Updates</span>
+        <h2 class="section-title">News &amp; Highlights</h2>
+      </div>
+      <ul class="news-list" id="newsList"></ul>
+    </section>
+
+    <!-- Publications & Patent -->
+    <section id="publications" class="section reveal">
+      <div class="section-head section-head-split">
+        <div>
+          <span class="section-eyebrow">03 &mdash; Research Output</span>
+          <h2 class="section-title">Publications</h2>
         </div>
-        <div class="bio-body" id="bioContainer"></div>
-        <div class="fellowship-strip" id="fellowshipStrip"></div>
-      </section>
+        <span class="pub-counter" id="pubCounter">Showing 11 of 11</span>
+      </div>
 
-      <!-- Research Interests -->
-      <section id="research" class="section reveal">
-        <div class="section-head">
-          <span class="section-eyebrow">02 / Focus Areas</span>
-          <h2 class="section-title">Research Interests</h2>
+      <div class="pub-controls">
+        <div class="filter-pills" id="pubFilters" role="tablist" aria-label="Filter publications">
+          <button type="button" class="filter-pill active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="first-sci">1st-Author SCI</button>
+          <button type="button" class="filter-pill" data-filter="ei">EI Journals</button>
+          <button type="button" class="filter-pill" data-filter="pinn">PINN &amp; AI</button>
+          <button type="button" class="filter-pill" data-filter="co2">CO₂ &amp; Low-Carbon</button>
+          <button type="button" class="filter-pill" data-filter="subsidence">Subsidence</button>
         </div>
-        <div class="research-grid" id="researchGrid"></div>
-      </section>
+        <label class="search-box" aria-label="Search publications">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="pubSearch" type="search" placeholder="Search title, journal, year..." />
+        </label>
+      </div>
 
-      <!-- News & Highlights -->
-      <section id="news" class="section reveal">
-        <div class="section-head">
-          <span class="section-eyebrow">03 / Updates</span>
-          <h2 class="section-title">News &amp; Highlights</h2>
+      <ol class="pub-list" id="pubList"></ol>
+
+      <div class="patent-block">
+        <h3 class="sub-heading">Granted Invention Patent</h3>
+        <div id="patentList"></div>
+      </div>
+    </section>
+
+    <!-- Academic Service, Peer Review & Honors -->
+    <section id="service" class="section reveal">
+      <div class="section-head">
+        <span class="section-eyebrow">04 &mdash; Recognition</span>
+        <h2 class="section-title">Academic Service &amp; Honors</h2>
+      </div>
+
+      <div class="reviewer-block">
+        <div class="reviewer-head">
+          <h3 class="sub-heading">Invited Peer Reviewer</h3>
+          <span class="reviewer-sub">International Top Academic Journals</span>
         </div>
-        <ul class="news-list" id="newsList"></ul>
-      </section>
+        <div class="reviewer-grid" id="reviewerList"></div>
+      </div>
 
-      <!-- Publications & Patents -->
-      <section id="publications" class="section reveal">
-        <div class="section-head section-head-split">
-          <div>
-            <span class="section-eyebrow">04 / Research Output</span>
-            <h2 class="section-title">Publications</h2>
-          </div>
-          <span class="pub-counter" id="pubCounter">Showing 11 of 11</span>
+      <div class="honors-split">
+        <div>
+          <h3 class="sub-heading">Fellowships &amp; Appointments</h3>
+          <ul class="clean-list" id="serviceList"></ul>
         </div>
-
-        <div class="pub-controls">
-          <div class="filter-pills" id="pubFilters" role="tablist" aria-label="Filter publications">
-            <button type="button" class="filter-pill active" data-filter="all">All</button>
-            <button type="button" class="filter-pill" data-filter="first-sci">1st-Author SCI</button>
-            <button type="button" class="filter-pill" data-filter="ei">EI Journals</button>
-            <button type="button" class="filter-pill" data-filter="pinn">PINN &amp; AI</button>
-            <button type="button" class="filter-pill" data-filter="co2">CO₂ &amp; Low-Carbon</button>
-            <button type="button" class="filter-pill" data-filter="subsidence">Subsidence</button>
-          </div>
-          <label class="search-box" aria-label="Search publications">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input id="pubSearch" type="search" placeholder="Search title, journal, year..." />
-          </label>
+        <div>
+          <h3 class="sub-heading">Selected Awards &amp; Prizes</h3>
+          <ul class="clean-list" id="awardsList"></ul>
         </div>
+      </div>
+    </section>
 
-        <ol class="pub-list" id="pubList"></ol>
+    <!-- Education -->
+    <section id="education" class="section reveal">
+      <div class="section-head">
+        <span class="section-eyebrow">05 &mdash; Background</span>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-list" id="educationList"></div>
+    </section>
 
-        <div class="sub-block">
-          <h3 class="sub-title">Granted Invention Patent</h3>
-          <div class="patent-list" id="patentList"></div>
-        </div>
-      </section>
-
-      <!-- Honors, Fellowships & Academic Service -->
-      <section id="honors" class="section reveal">
-        <div class="section-head">
-          <span class="section-eyebrow">05 / Recognition</span>
-          <h2 class="section-title">Honors, Fellowships &amp; Academic Service</h2>
-        </div>
-
-        <div class="honors-grid">
-          <div class="honors-card">
-            <h3 class="sub-title">Fellowships &amp; Academic Service</h3>
-            <ul class="honors-list" id="serviceList"></ul>
-          </div>
-          <div class="honors-card">
-            <h3 class="sub-title">Selected Awards &amp; Prizes</h3>
-            <ul class="honors-list" id="awardsList"></ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Education -->
-      <section id="education" class="section reveal">
-        <div class="section-head">
-          <span class="section-eyebrow">06 / Background</span>
-          <h2 class="section-title">Education</h2>
-        </div>
-        <div class="edu-timeline" id="educationList"></div>
-      </section>
-
-      <footer class="site-footer">
-        <p>
-          &copy; <span id="footerYear">2026</span> Chao Tang (唐超) &middot;
-          China University of Mining and Technology
-        </p>
-        <p class="footer-sub">
-          Hosted on GitHub Pages &middot;
-          <a href="https://github.com/chaotang1999/chaotang1999.github.io" target="_blank" rel="noopener noreferrer">Source</a>
-        </p>
-      </footer>
-    </main>
-  </div>
+    <footer class="site-footer">
+      <p>&copy; <span id="footerYear">2026</span> Chao Tang (唐超) &middot; China University of Mining and Technology</p>
+      <p>
+        <a href="mailto:tangchao@cumt.edu.cn">tangchao@cumt.edu.cn</a> &middot;
+        <a href="https://github.com/chaotang1999/chaotang1999.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </footer>
+  </main>
 
   <script src="data.js"></script>
   <script src="app.js"></script>

@@ -1,7 +1,7 @@
 /**
  * Academic Homepage Configuration — Chao Tang (唐超)
- * Edit this file directly (even on GitHub.com) to update your profile, news,
- * publications, patents, honors, and education without touching HTML or CSS.
+ * Edit this file directly on GitHub.com to update profile info, links,
+ * publications, peer review service, news, honors, and education.
  */
 window.SITE_DATA = {
   profile: {
@@ -12,16 +12,15 @@ window.SITE_DATA = {
     affiliation: "School of Environment and Spatial Informatics",
     university: "China University of Mining and Technology (CUMT)",
     location: "Xuzhou, Jiangsu, China",
-    avatar: "https://github.com/chaotang1999.png",
+    avatar: "avatar.jpg",
     githubUsername: "chaotang1999",
-    // Optional links: fill in your real URLs/email anytime; empty values are automatically hidden.
     links: {
+      email: "tangchao@cumt.edu.cn",
       github: "https://github.com/chaotang1999",
-      email: "",           // e.g. "chaotang@cumt.edu.cn"
-      googleScholar: "",   // e.g. "https://scholar.google.com/citations?user=XXXX"
-      orcid: "",           // e.g. "https://orcid.org/0000-0000-0000-0000"
-      researchGate: "",    // e.g. "https://www.researchgate.net/profile/Chao-Tang"
-      cv: ""               // e.g. "assets/Chao_Tang_CV.pdf"
+      googleScholar: "", // e.g. "https://scholar.google.com/citations?user=XXXX"
+      orcid: "",         // e.g. "https://orcid.org/0000-0000-0000-0000"
+      researchGate: "",  // e.g. "https://www.researchgate.net/profile/Chao-Tang"
+      cv: ""             // e.g. "Chao_Tang_CV.pdf"
     },
     advisors: [
       {
@@ -36,46 +35,50 @@ window.SITE_DATA = {
       }
     ],
     bio: [
-      "I am a Ph.D. candidate at the School of Environment and Spatial Informatics, China University of Mining and Technology (CUMT), supervised by Prof. Huaizhan Li and Prof. Guangli Guo. My research sits at the intersection of mining subsidence engineering, underground space safety, green low-carbon energy development, and scientific machine learning.",
-      "Specifically, I focus on intelligent surface subsidence prediction, Physics-Informed Neural Networks (PINNs) for coupled thermo-mechanical simulation, AI-driven remote sensing data processing, and engineering AI applications—with particular emphasis on Underground Coal Gasification (UCG) stability control and supercritical CO₂ geological sequestration in mining goafs.",
-      "I have published 11 peer-reviewed journal papers (including 7 first-author SCI papers, with 2 in CAS Q1 TOP journals and 2 in CAS Q2 TOP journals, as well as 4 EI papers as second/corresponding author alongside my advisor) and hold 1 granted Chinese invention patent. In 2025, I was selected for the CAST Young Talent Support Project (Doctoral Student Program) and appointed Academic Secretary of the Chinese Society for Geodesy, Photogrammetry and Cartography (CSGPC)."
+      "I am a Ph.D. candidate at the School of Environment and Spatial Informatics, China University of Mining and Technology (CUMT), supervised by Prof. Huaizhan Li and Prof. Guangli Guo. My research addresses mining-induced damage control, underground space safety, and green low-carbon energy development—integrating scientific machine learning, Physics-Informed Neural Networks (PINNs), and AI-driven remote sensing into geo-engineering and Underground Coal Gasification (UCG) with supercritical CO₂ sequestration.",
+      "I have published 11 peer-reviewed journal papers—including 7 first-author SCI papers (2 in CAS Q1 TOP journals and 2 in CAS Q2 TOP journals) and 4 EI papers as second/corresponding author—and hold 1 granted Chinese invention patent. In 2025, I was selected for the CAST Young Talent Support Project (Doctoral Student Program), appointed Academic Secretary of the Chinese Society for Geodesy, Photogrammetry and Cartography (CSGPC), and invited to serve as a peer reviewer for leading international journals including Journal of Rock Mechanics and Geotechnical Engineering, Fuel, Journal of Field Robotics, and Energy Conversion and Management: X."
     ],
     stats: [
       { value: "11", label: "Journal Papers" },
-      { value: "7", label: "1st-Author SCI" },
-      { value: "4", label: "EI Papers" },
+      { value: "7", label: "1st-Author SCI (4 TOP)" },
+      { value: "4", label: "EI Journals" },
+      { value: "4", label: "Top Journals Reviewed" },
       { value: "1", label: "Granted Patent" }
     ]
   },
 
   researchInterests: [
     {
-      icon: "subsidence",
+      num: "01",
+      image: "research-subsidence.jpg",
       title: "Intelligent Surface Subsidence Prediction",
       subtitle: "地表沉陷智能预测",
       description:
-        "Data- and mechanism-driven modeling of mining-induced ground deformation, residual subsidence over strip/UCG goafs, and surface infrastructure safety assessment."
+        "Mechanism-guided and intelligent modeling of mining-induced ground deformation, residual subsidence over strip/UCG goafs, and surface infrastructure protection."
     },
     {
-      icon: "pinn",
+      num: "02",
+      image: "research-pinn.jpg",
       title: "PINN-Based Simulation & Modeling",
       subtitle: "基于 PINN 的仿真建模方法研究",
       description:
-        "Embedding governing thermo-mechanical PDEs and rock mechanics constraints into Physics-Informed Neural Networks for fast, accurate subsurface stress and pillar design."
+        "Embedding coupled thermo-mechanical governing equations and rock mechanics constraints into Physics-Informed Neural Networks for fast, reliable subsurface design."
     },
     {
-      icon: "remoteSensing",
+      num: "03",
+      image: "research-rs.jpg",
       title: "AI Remote Sensing Data Processing",
       subtitle: "人工智能遥感数据处理",
       description:
-        "Deep learning and spatio-temporal analytics for multi-source Earth observation and deformation monitoring in complex mining and urban environments."
+        "Deep learning and spatio-temporal signal processing for multi-source Earth observation and wide-area ground deformation monitoring."
     },
     {
-      icon: "engineeringAi",
+      num: "04",
+      image: "research-co2.jpg",
       title: "AI for Geo- & Low-Carbon Engineering",
       subtitle: "AI 在工程领域应用",
       description:
-        "Intelligent decision support for underground space safety, underground coal gasification (UCG), and supercritical CO₂ storage and diffusion control in coal mine goafs."
+        "Intelligent engineering methods for underground space stability, underground coal gasification (UCG), and supercritical CO₂ geological sequestration in mining goafs."
     }
   ],
 
@@ -98,7 +101,7 @@ window.SITE_DATA = {
     {
       date: "2025",
       tag: "Service",
-      text: "Appointed <strong>Academic Secretary</strong> of the Chinese Society for Geodesy, Photogrammetry and Cartography (中国测绘学会学术秘书)."
+      text: "Appointed <strong>Academic Secretary</strong> of the Chinese Society for Geodesy, Photogrammetry and Cartography (中国测绘学会学术秘书); invited reviewer for <em>JRMGE</em>, <em>Fuel</em>, <em>Journal of Field Robotics</em>, and <em>ECM:X</em>."
     },
     {
       date: "2025",
@@ -113,17 +116,17 @@ window.SITE_DATA = {
     {
       date: "2024.12",
       tag: "Paper",
-      text: "First-author paper on thermal-coupled gasification coal pillar stability published in <em>Science of The Total Environment</em> (CAS Q1 TOP)."
+      text: "First-author paper on thermo-mechanically coupled gasification coal pillar stability published in <em>Science of The Total Environment</em> (CAS Q1 TOP)."
     },
     {
       date: "2024.09",
       tag: "Milestone",
-      text: "Started Ph.D. studies at the School of Environment and Spatial Informatics, China University of Mining and Technology (CUMT)."
+      text: "Began Ph.D. studies at the School of Environment and Spatial Informatics, China University of Mining and Technology (CUMT)."
     },
     {
       date: "2024.06",
       tag: "Award",
-      text: "Master's thesis honored as <strong>CUMT Outstanding Academic Master's Thesis</strong> (2023–2024 Academic Year)."
+      text: "Honored with the <strong>CUMT Outstanding Academic Master's Thesis</strong> award (2023–2024 Academic Year)."
     }
   ],
 
@@ -449,8 +452,30 @@ window.SITE_DATA = {
       title:
         "A Calculation Method for Surface Residual Deformation Induced by Underground Coal Gasification",
       nativeTitle: "一种煤炭地下气化地表残余变形计算方法",
-      status: "Granted Chinese Invention Patent",
-      note: "Authorized Invention Patent (授权发明专利)"
+      status: "Granted Chinese Invention Patent"
+    }
+  ],
+
+  reviewerJournals: [
+    {
+      name: "Journal of Rock Mechanics and Geotechnical Engineering",
+      abbr: "JRMGE",
+      note: "CAS Q1 TOP · Geotechnical & Rock Mechanics"
+    },
+    {
+      name: "Fuel",
+      abbr: "Fuel",
+      note: "CAS Q1 TOP · Energy & Fuels"
+    },
+    {
+      name: "Journal of Field Robotics",
+      abbr: "JFR",
+      note: "Top Robotics & Field Automation Journal"
+    },
+    {
+      name: "Energy Conversion and Management: X",
+      abbr: "ECM:X",
+      note: "Elsevier · Energy Systems & Conversion"
     }
   ],
 
@@ -506,8 +531,7 @@ window.SITE_DATA = {
       degree: "M.S. (Master of Engineering)",
       school: "China University of Mining and Technology (CUMT)",
       department: "School of Environment and Spatial Informatics (环境与测绘学院)",
-      detail:
-        "Awarded the 2023–2024 CUMT Outstanding Academic Master's Thesis."
+      detail: "Honored with the 2023–2024 CUMT Outstanding Academic Master's Thesis award."
     },
     {
       period: "2017.09 – 2021.06",
