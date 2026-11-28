@@ -541,43 +541,44 @@ a:hover {
 }
 
 /* ==========================================================================
-   01. Research Interests — Compact Horizontal Scientific Teasers
+   01. Research Interests — Compact 2x2 Grid with Mini Icon-Sized Thumbnails
    ========================================================================== */
 .research-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
   border-top: 1px solid var(--border);
+  padding-top: 20px;
 }
 
 .research-card {
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
-  gap: 22px;
-  align-items: center;
-  padding: 18px 6px;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 6px 4px;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 8px;
   box-shadow: none;
-  transition: background-color 0.18s ease;
+  transition: background-color 0.16s ease;
 }
 
 .research-card:hover {
   transform: none;
   box-shadow: none;
-  background: color-mix(in srgb, var(--bg-tint) 45%, transparent);
+  background: color-mix(in srgb, var(--bg-tint) 50%, transparent);
 }
 
 .research-figure {
   position: relative;
-  width: 196px;
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
+  width: 56px;
+  height: 40px;
+  margin-top: 3px;
+  border-radius: 7px;
   overflow: hidden;
   background: #f4f3ee;
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
   flex-shrink: 0;
 }
 
@@ -590,25 +591,10 @@ a:hover {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
-}
-
-.research-card:hover .research-figure img {
-  transform: scale(1.04);
 }
 
 .research-num {
-  position: absolute;
-  top: 7px;
-  left: 7px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  background: rgba(22, 30, 41, 0.76);
-  color: #f8fafc;
-  backdrop-filter: blur(4px);
+  display: none;
 }
 
 .research-body {
@@ -619,7 +605,7 @@ a:hover {
 .research-title {
   margin: 0 0 2px;
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text);
@@ -627,16 +613,16 @@ a:hover {
 
 .research-subtitle {
   display: block;
-  margin-bottom: 6px;
-  font-size: 12.5px;
+  margin-bottom: 5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--accent);
 }
 
 .research-desc {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13.4px;
+  line-height: 1.56;
   color: var(--text-secondary);
 }
 
@@ -1224,15 +1210,6 @@ a:hover {
     border-right: none;
   }
 
-  .research-card {
-    grid-template-columns: 168px minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .research-figure {
-    width: 168px;
-  }
-
   .reviewer-grid,
   .honors-split {
     grid-template-columns: 1fr;
@@ -1267,13 +1244,9 @@ a:hover {
     text-align: left;
   }
 
-  .research-card {
+  .research-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .research-figure {
-    width: 220px;
+    gap: 16px;
   }
 
   .editorial-shell {
