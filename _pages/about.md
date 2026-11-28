@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I'm a third year undergraduate student from China University of Mining and Technology([https://eecs.pku.edu.cn/](https://www.cumt.edu.cn/)),  My research interest includes the application of ai in engineering field, intelligent prediction of surface subsidence, intelligent modeling and artificial intelligence remote sensing data processing..
+I'm a third year undergraduate student from China University of Mining and Technology([https://eecs.pku.edu.cn/](https://www.cumt.edu.cn/)),  My research interest includes the application of ai in engineering field, intelligent prediction of surface subsidence, intelligent modeling and artificial intelligence remote sensing data processing.
 
 I am very fortunate to be advised by [Prof. Huaizhan Li]([https://www.XXX.com/](https://cesi.cumt.edu.cn/info/1577/9779.htm)). I was advised by [Prof. Guangli Guo]([https://XXX.pku.edu.cn/](https://cesi.cumt.edu.cn/info/1115/7683.htm)).
 
